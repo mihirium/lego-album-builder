@@ -1,5 +1,5 @@
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, Output, ViewChild } from '@angular/core';
-import { CropRect, MosaicCell } from '../app.models';
+import { CropRect, GenerationMode, MosaicCell } from '../app.models';
 import { LEGO_COLOR_PALETTE } from './preview.data';
 
 type ResizeHandle = 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'nw';
@@ -31,6 +31,8 @@ export class PreviewComponent implements OnDestroy {
   @Input({ required: true }) studsWide = 0;
   @Input({ required: true }) studsTall = 0;
   @Input({ required: true }) mosaicCells: MosaicCell[] = [];
+  @Input({ required: true }) generationMode: GenerationMode = 'pixel';
+  @Input({ required: true }) generationModes: Array<{ value: GenerationMode; label: string }> = [];
   @Input({ required: true }) cropRect: CropRect = {
     x: 0.1,
     y: 0.1,
@@ -38,6 +40,7 @@ export class PreviewComponent implements OnDestroy {
     height: 0.8
   };
   @Output() cropRectChange = new EventEmitter<CropRect>();
+  @Output() generationModeChange = new EventEmitter<GenerationMode>();
 
   private activeDrag:
     | {
@@ -62,6 +65,14 @@ export class PreviewComponent implements OnDestroy {
 
   protected handleTrackBy(index: number): number {
     return index;
+  }
+
+  protected modeTrackBy(index: number, mode: { value: GenerationMode }): string {
+    return `${index}-${mode.value}`;
+  }
+
+  protected selectGenerationMode(mode: GenerationMode): void {
+    this.generationModeChange.emit(mode);
   }
 
   protected startMove(event: PointerEvent): void {

@@ -1,6 +1,6 @@
 import { Component, OnDestroy } from '@angular/core';
 import { BuildOrderComponent } from './build-order/build-order.component';
-import { BuildRow, CropRect, MosaicCell, PieceCount, ShoppingRow, ShoppingSummary } from './app.models';
+import { BuildRow, CropRect, GenerationMode, MosaicCell, PieceCount, ShoppingRow, ShoppingSummary } from './app.models';
 import { PieceSummaryComponent } from './piece-summary/piece-summary.component';
 import { findClosestLegoColor, LEGO_COLOR_PALETTE } from './preview/preview.data';
 import { PreviewComponent } from './preview/preview.component';
@@ -13,6 +13,10 @@ import { PreviewComponent } from './preview/preview.component';
 })
 export class AppComponent implements OnDestroy {
   protected readonly title = 'Album Brick Studio';
+  protected readonly generationModes: Array<{ value: GenerationMode; label: string }> = [
+    { value: 'pixel', label: 'Original pixel match' },
+    { value: 'edge', label: 'Edge-preserved' }
+  ];
   protected studsWide = 40;
   protected studsTall = 40;
   protected sourceImageUrl = '';
@@ -27,6 +31,7 @@ export class AppComponent implements OnDestroy {
   protected bricklinkGrandTotal = 0;
   protected pricingMessage = 'Upload an image to generate BrickLink shopping data.';
   protected sourceAspectRatio = 1;
+  protected generationMode: GenerationMode = 'pixel';
   protected cropRect: CropRect = {
     x: 0.1,
     y: 0.1,
@@ -73,6 +78,14 @@ export class AppComponent implements OnDestroy {
   protected onStudWidthChange(event: Event): void {
     const nextWidth = Number((event.target as HTMLInputElement).value);
     this.studsWide = nextWidth;
+
+    if (this.loadedImage) {
+      this.rebuildMosaic();
+    }
+  }
+
+  protected onGenerationModeChange(mode: GenerationMode): void {
+    this.generationMode = mode;
 
     if (this.loadedImage) {
       this.rebuildMosaic();
@@ -155,7 +168,11 @@ export class AppComponent implements OnDestroy {
       this.studsTall
     );
 
-    const { data } = context.getImageData(0, 0, this.studsWide, this.studsTall);
+    const imageData = context.getImageData(0, 0, this.studsWide, this.studsTall);
+    const data =
+      this.generationMode === 'edge'
+        ? this.createEdgePreservedData(imageData.data, this.studsWide, this.studsTall)
+        : imageData.data;
     const cells: MosaicCell[] = [];
     const counts = new Map<string, PieceCount>();
     const rows: BuildRow[] = [];
@@ -214,6 +231,59 @@ export class AppComponent implements OnDestroy {
 
       return segments;
     }, []);
+  }
+
+  private createEdgePreservedData(
+    source: Uint8ClampedArray,
+    width: number,
+    height: number
+  ): Uint8ClampedArray {
+    const output = new Uint8ClampedArray(source);
+    const radius = 1;
+    const threshold = 42;
+
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        const centerOffset = (y * width + x) * 4;
+        const centerRed = source[centerOffset];
+        const centerGreen = source[centerOffset + 1];
+        const centerBlue = source[centerOffset + 2];
+
+        let redTotal = 0;
+        let greenTotal = 0;
+        let blueTotal = 0;
+        let samples = 0;
+
+        for (let sampleY = Math.max(0, y - radius); sampleY <= Math.min(height - 1, y + radius); sampleY += 1) {
+          for (let sampleX = Math.max(0, x - radius); sampleX <= Math.min(width - 1, x + radius); sampleX += 1) {
+            const sampleOffset = (sampleY * width + sampleX) * 4;
+            const sampleRed = source[sampleOffset];
+            const sampleGreen = source[sampleOffset + 1];
+            const sampleBlue = source[sampleOffset + 2];
+            const colorDistance = Math.sqrt(
+              (centerRed - sampleRed) ** 2 +
+              (centerGreen - sampleGreen) ** 2 +
+              (centerBlue - sampleBlue) ** 2
+            );
+
+            if (colorDistance <= threshold) {
+              redTotal += sampleRed;
+              greenTotal += sampleGreen;
+              blueTotal += sampleBlue;
+              samples += 1;
+            }
+          }
+        }
+
+        if (samples > 0) {
+          output[centerOffset] = Math.round(redTotal / samples);
+          output[centerOffset + 1] = Math.round(greenTotal / samples);
+          output[centerOffset + 2] = Math.round(blueTotal / samples);
+        }
+      }
+    }
+
+    return output;
   }
 
   private resetMosaic(): void {

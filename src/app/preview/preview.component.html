@@ -1,4 +1,30 @@
 <div class="hero-preview">
+  <div class="preview-frame mode-block">
+    <div class="frame-header">
+      <span>Generation mode</span>
+      <strong>
+        @if (generationMode === 'pixel') {
+          Original pixel match
+        } @else {
+          Edge-preserved
+        }
+      </strong>
+    </div>
+
+    <div class="mode-toggle" role="tablist" aria-label="Generation mode">
+      @for (mode of generationModes; track modeTrackBy($index, mode)) {
+        <button
+          type="button"
+          class="mode-button"
+          [class.active]="generationMode === mode.value"
+          (click)="selectGenerationMode(mode.value)"
+        >
+          {{ mode.label }}
+        </button>
+      }
+    </div>
+  </div>
+
   <div class="preview-pair">
     <div class="preview-frame original">
       <div class="frame-header">

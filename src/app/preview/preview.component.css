@@ -16,6 +16,30 @@
   border-radius: 20px;
 }
 
+.mode-toggle {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mode-button {
+  appearance: none;
+  border: 1px solid rgba(26, 34, 51, 0.1);
+  background: rgba(248, 241, 227, 0.8);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.mode-button.active {
+  background: var(--accent);
+  color: #fffaf4;
+  border-color: var(--accent);
+}
+
 .frame-header {
   display: flex;
   align-items: center;

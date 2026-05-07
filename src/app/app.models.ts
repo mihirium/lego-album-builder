@@ -49,3 +49,5 @@ export type CropRect = {
   width: number;
   height: number;
 };
+
+export type GenerationMode = 'pixel' | 'edge';

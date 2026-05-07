@@ -41,6 +41,9 @@
       [studsTall]="studsTall"
       [mosaicCells]="mosaicCells"
       [cropRect]="cropRect"
+      [generationMode]="generationMode"
+      [generationModes]="generationModes"
+      (generationModeChange)="onGenerationModeChange($event)"
       (cropRectChange)="onCropRectChange($event)"
     />
   </section>
