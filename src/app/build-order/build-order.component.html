@@ -1,0 +1,43 @@
+<article class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Build Order</p>
+      <h2>Row-by-row instructions</h2>
+    </div>
+    <strong>
+      @if (isRefreshingPricing) {
+        Refreshing BrickLink pricing...
+      } @else {
+        {{ buildRows.length }} rows
+      }
+    </strong>
+  </div>
+
+  @if (buildRows.length) {
+    <div class="instruction-list">
+      @for (row of buildRows; track rowTrackBy($index, row)) {
+        <div class="instruction-row">
+          <h3>Row {{ row.rowNumber }}</h3>
+          <div class="segment-list">
+            @for (segment of row.segments; track segmentTrackBy($index, segment)) {
+              <div class="segment-pill">
+                <span class="swatch" [style.background]="segment.color.hex"></span>
+                <span>
+                  {{ segment.length }} {{ segment.color.name }}
+                  @if (segment.length === 1) {
+                    stud
+                  } @else {
+                    studs
+                  }
+                  from {{ segment.startColumn }} to {{ segment.endColumn }}
+                </span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="panel-empty">The step-by-step instructions will appear after analysis.</p>
+  }
+</article>

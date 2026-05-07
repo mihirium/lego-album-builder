@@ -1,0 +1,133 @@
+.panel {
+  padding: 26px;
+  backdrop-filter: blur(14px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.panel-header,
+.piece-row,
+.piece-meta,
+.shopping-total,
+.vendor-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.panel-header {
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h2,
+strong {
+  font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+h2 {
+  margin: 0;
+}
+
+.piece-list,
+.shopping-summary {
+  display: grid;
+  gap: 12px;
+}
+
+.shopping-summary {
+  margin-bottom: 16px;
+}
+
+.shopping-total {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(26, 34, 51, 0.08);
+}
+
+.piece-row {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(26, 34, 51, 0.08);
+}
+
+.piece-row:last-child {
+  border-bottom: 0;
+}
+
+.shopping-row {
+  align-items: flex-start;
+}
+
+.piece-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.piece-copy small,
+.panel-note,
+.panel-empty {
+  color: var(--muted);
+}
+
+.vendor-pricing {
+  display: grid;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.vendor-line a {
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.vendor-line a:hover {
+  text-decoration: underline;
+}
+
+.panel-note {
+  margin: 14px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(26, 34, 51, 0.16);
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 720px) {
+  .panel {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .panel-header,
+  .shopping-row,
+  .vendor-line {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .vendor-pricing {
+    min-width: 0;
+    width: 100%;
+  }
+}

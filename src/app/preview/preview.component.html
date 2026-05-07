@@ -1,0 +1,82 @@
+<div class="hero-preview">
+  <div class="preview-pair">
+    <div class="preview-frame original">
+      <div class="frame-header">
+        <span>Current source</span>
+        <strong>{{ albumLabel }}</strong>
+      </div>
+
+      @if (sourceImageUrl) {
+        <div class="crop-stage" #cropStage [style.aspectRatio]="sourceAspectRatio">
+          <img
+            class="crop-image"
+            [src]="sourceImageUrl"
+            alt="Uploaded album art preview"
+          />
+
+          <div
+            class="crop-rect"
+            [style.left]="cropRectStyle.left"
+            [style.top]="cropRectStyle.top"
+            [style.width]="cropRectStyle.width"
+            [style.height]="cropRectStyle.height"
+            (pointerdown)="startMove($event)"
+          >
+            <div class="crop-outline"></div>
+            @for (handle of resizeHandles; track handleTrackBy($index)) {
+              <button
+                type="button"
+                class="crop-handle"
+                [class]="'crop-handle crop-handle-' + handle"
+                [attr.aria-label]="'Resize crop ' + handle"
+                (pointerdown)="startResize(handle, $event)"
+              ></button>
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="empty-state">Drop in an album cover to start the build guide.</div>
+      }
+    </div>
+
+    <div class="preview-frame mosaic">
+      <div class="frame-header">
+        <span>Brick preview</span>
+        <strong>{{ studsWide }} x {{ studsTall }}</strong>
+      </div>
+
+      @if (mosaicCells.length) {
+        <div
+          class="mosaic-grid"
+          [style.gridTemplateColumns]="'repeat(' + studsWide + ', minmax(0, 1fr))'"
+        >
+          @for (cell of mosaicCells; track cellTrackBy($index, cell)) {
+            <div
+              class="mosaic-cell"
+              [style.background]="cell.color.hex"
+              [attr.aria-label]="'Row ' + (cell.y + 1) + ', column ' + (cell.x + 1) + ', ' + cell.color.name"
+            ></div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">Your LEGO color-reduced mosaic will appear here.</div>
+      }
+    </div>
+  </div>
+
+  <div class="preview-frame palette">
+    <div class="frame-header">
+      <span>Available colors</span>
+      <strong>{{ palette.length }} BrickLink colors</strong>
+    </div>
+
+    <div class="palette-list">
+      @for (color of palette; track colorTrackBy($index)) {
+        <div class="palette-chip">
+          <span class="palette-swatch" [style.background]="color.hex"></span>
+          <span>{{ color.name }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</div>

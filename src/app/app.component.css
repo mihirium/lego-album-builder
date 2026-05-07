@@ -1,0 +1,145 @@
+:host {
+  --paper: #f8f1e3;
+  --ink: #1a2233;
+  --muted: #5b6472;
+  --card: rgba(255, 252, 247, 0.82);
+  --line: rgba(26, 34, 51, 0.12);
+  --accent: #d94f3d;
+  --accent-dark: #9b3325;
+  --shadow: 0 20px 60px rgba(76, 47, 26, 0.14);
+  display: block;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: ui-rounded, "Avenir Next Rounded", "Trebuchet MS", sans-serif;
+}
+
+.studio-shell {
+  padding: 32px;
+}
+
+.hero-card {
+  display: grid;
+  gap: 28px;
+  padding: 32px;
+  backdrop-filter: blur(14px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1,
+strong {
+  font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 0.92;
+}
+
+.hero-text,
+.hint,
+.status {
+  color: var(--muted);
+}
+
+.hero-text {
+  max-width: 44rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.controls-card {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.upload-field,
+.slider-block {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(26, 34, 51, 0.08);
+  border-radius: 20px;
+}
+
+.upload-field {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  font-weight: 700;
+}
+
+.upload-field input[type='file'] {
+  color: var(--muted);
+  font: inherit;
+}
+
+.slider-block {
+  padding: 18px;
+}
+
+.slider-copy {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.slider-block input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.status {
+  margin: 18px 0 0;
+}
+
+.status.error {
+  color: #a52222;
+}
+
+.results-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  margin-top: 24px;
+}
+
+@media (max-width: 1080px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .studio-shell {
+    padding: 16px;
+  }
+
+  .hero-card {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+  }
+
+  .slider-copy {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

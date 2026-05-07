@@ -1,0 +1,45 @@
+<article class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Piece Summary</p>
+      <h2>Brick colors and shopping list</h2>
+    </div>
+    <strong>{{ totalPieces }} total studs</strong>
+  </div>
+
+  @if (shoppingRows.length) {
+    <div class="shopping-summary">
+      <div class="shopping-total">
+        <span>BrickLink estimate</span>
+        <strong>{{ formatCurrency(bricklinkGrandTotal) }}</strong>
+      </div>
+    </div>
+
+    <div class="piece-list">
+      @for (row of shoppingRows; track shoppingTrackBy($index, row)) {
+        <div class="piece-row shopping-row">
+          <div class="piece-meta">
+            <span class="swatch" [style.background]="row.color.hex"></span>
+            <div class="piece-copy">
+              <span>{{ row.color.name }}</span>
+              <small>{{ row.count }} studs · {{ formatCount(row.color.lotsForSale) }} lots for sale</small>
+            </div>
+          </div>
+
+          <div class="vendor-pricing">
+            <div class="vendor-line">
+              <a [href]="row.bricklinkUrl" target="_blank" rel="noopener">BrickLink</a>
+              <strong>{{ formatCurrency(row.bricklinkTotal) }}</strong>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <p class="panel-note">
+      {{ pricingMessage || 'Estimates use real LEGO / BrickLink color names and rough 1x1 mosaic-piece pricing so you can budget before buying.' }}
+    </p>
+  } @else {
+    <p class="panel-empty">Upload an image to generate the LEGO color counts.</p>
+  }
+</article>
